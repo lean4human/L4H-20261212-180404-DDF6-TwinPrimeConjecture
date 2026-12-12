@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-180404-DDF6-TwinPrimeConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There are infinitely many natural numbers $p$ such that both $p$ and $p+2$ are prime.",
+          "title": "Twin Prime Conjecture",
+          "value": "The formal statement fixes the exact gap of two and the requirement of infinitely many prime pairs. It gives Lean a precise proposition for checking a future proof or disproof of this classical open problem."
+        },
+        "zh": {
+          "statement": "存在无穷多个自然数 $p$，使得 $p$ 和 $p+2$ 都是素数。",
+          "title": "孪生素数猜想",
+          "value": "形式化题面固定间距恰为二，并要求有无穷多对素数，使 Lean 能够检验这一经典开放问题的证明或否证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alphonse de Polignac"
+        ],
+        "locator": "Comptes rendus hebdomadaires des séances de l’Académie des sciences, volume 29 (1849), p. 400, section IV, first proposition, specialized to a gap of two. Cohen (2025), section 2.1.2, states the exact specialization.",
+        "path": "README.md",
+        "prior_credit": "Alphonse de Polignac recorded the general even-gap conjecture. Joel E. Cohen restated the twin-prime case and listed it among the unsolved Landau problems in 2025. D. H. J. Polymath proved that infinitely many consecutive-prime pairs have gap at most 246. The Formal Conjectures Authors supplied the Lean statement.",
+        "revision": "0ba3132a8e8b1de4f46dd24c214e832d2919d63b",
+        "sha256": "5a6b38068b24094c400f4aae505ae64ad4e4845ec6bb7bfbbb88d58337752f76"
+      },
+      "state": "preparing",
+      "target_digest": "64b300784760caae309daaa957f8cf00b01f3275c33eb1a62775c9de18be8de8"
+    }
+  }
 }
