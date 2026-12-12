@@ -24,6 +24,30 @@
           "value": "形式化题面固定间距恰为二，并要求有无穷多对素数，使 Lean 能够检验这一经典开放问题的证明或否证。"
         }
       },
+      "review": {
+        "boundary_cases": "The primality conditions exclude zero and one and exclude p = 2 because 4 is composite. The pair (3, 5) is included, as is the overlapping pair (5, 7).",
+        "correspondence": {
+          "conclusion": "The set of lower entries of twin prime pairs is infinite.",
+          "correspondence": "Both manuscript statements identify the same set of lower entries as the Lean set comprehension. Set.Infinite supplies the same infinitude condition. For p and p + 2 both prime, p is odd and at least three, so the only intervening integer p + 1 is an even composite and the two primes are consecutive.",
+          "definitions": "A twin prime pair has the form (p, p + 2) with both entries prime in the natural numbers. Its lower entry uniquely determines the pair.",
+          "hypotheses": "The variable p ranges over all natural numbers. The two primality tests determine membership in the set, and the closed proposition has no external hypotheses.",
+          "reviewer": "site-review-skHVAk_d_DVle3gt2V-ErlOevTXWB_bXrSxB_xI7Vls",
+          "scope": "The target covers the entire gap-two case of Polignac's assertion and the full twin prime conjecture stated by Cohen. Other even gaps, a quantitative counting asymptotic, and the twin-cyclic analogue are distinct claims.",
+          "source_statement": "Polignac's first proposition in section IV on page 400 of the 1849 paper asserts infinitely many realizations of each positive even gap between consecutive primes. Cohen's 2025 section 2.1.2 states the gap-two question explicitly."
+        },
+        "dependencies": "The complete Lean file imports Mathlib and defines a single closed proposition using ℕ, Nat.Prime and Set.Infinite. In the fixed upstream dependency, Nat.prime_iff identifies Nat.Prime with the general Prime predicate on ℕ. The upstream sorry marks the statement as an open target.",
+        "domains": "The domain is ℕ, so addition by two is ordinary unbounded natural-number addition. Counting lower entries counts pairs bijectively even when two pairs share a prime.",
+        "evidence": {
+          "audit_sha256": "c134fdd3385468e0bd698f21c77d16e25e828b9ac0dfe9433ca24bb748ae9394",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23c0da90737e12ec30d180d6f026d9449399f6b998b822cd20d96beb5530c4a2"
+        },
+        "nonvacuity": "The pair (3, 5) witnesses membership. Infinitude is equivalent to finding a qualifying p above every natural-number bound, so a finite list of witnesses leaves the target unsettled.",
+        "preparer": "site-publication-8da4c1839ad39ad167a89f4e2d0642f1063d76bc",
+        "reviewer": "site-review-skHVAk_d_DVle3gt2V-ErlOevTXWB_bXrSxB_xI7Vls",
+        "source_sha256": "8e8022f85ad4605d5f22bdb5ea603eb933f793e108a8b5ad70caf7e357019aa7",
+        "target_digest": "64b300784760caae309daaa957f8cf00b01f3275c33eb1a62775c9de18be8de8"
+      },
       "source": {
         "authors": [
           "Alphonse de Polignac"
@@ -34,7 +58,7 @@
         "revision": "8da4c1839ad39ad167a89f4e2d0642f1063d76bc",
         "sha256": "8e8022f85ad4605d5f22bdb5ea603eb933f793e108a8b5ad70caf7e357019aa7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64b300784760caae309daaa957f8cf00b01f3275c33eb1a62775c9de18be8de8"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one fail the first test, and two fails the second test because 4 is composite. The first qualifying value is 3, with upper entry 5.",
+      "clause": "en-statement",
+      "conclusion": "There are infinitely many distinct lower entries p and thus infinitely many distinct ordered pairs (p, p + 2), because each lower entry determines one pair.",
+      "definitions": "The two factors of the conjunction are Nat.Prime p and Nat.Prime (p + 2). The expression p + 2 fixes the upper entry at distance exactly two.",
+      "dependencies": "Mathlib supplies the natural numbers, natural-number addition, Nat.Prime and Set.Infinite. Its Nat.prime_iff equates the two primality predicates used in the frozen file and the fixed upstream declaration.",
+      "hypotheses": "The phrase 'both' requires each primality test for every counted entry. These tests are membership conditions in a single set, and the target has no premise restricting the natural-number domain.",
+      "nonvacuity": "The pair (3, 5) gives a concrete member of the set. A finite collection of such members cannot satisfy Set.Infinite.",
+      "quantifiers": "The English phrase 'infinitely many natural numbers' is expressed by Set.Infinite on the set of qualifying lower entries. For a subset of ℕ this means that for every natural bound N there is a qualifying p greater than N.",
+      "scope_and_credit": "This is the gap-two case of Polignac's 1849 assertion and the complete twin prime conjecture restated by Cohen in section 2.1.2. The Formal Conjectures Authors supplied the corresponding open declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain admits zero, one and two, while the membership predicate excludes zero and one by primality of p and excludes two by compositeness of p + 2.",
+      "clause": "en-assumptions",
+      "conclusion": "The closed declaration asserts infinitude of the set formed over that full domain.",
+      "definitions": "The symbol ℕ denotes the natural numbers including zero. Membership uses ordinary natural-number addition and the two primality predicates shown in the definition.",
+      "dependencies": "The import of Mathlib supplies the vocabulary of the proposition. The definition contains no invocation of a bounded-gap theorem or of an upstream proof.",
+      "hypotheses": "The declaration takes no assumptions of parity, lower bounds, a cutoff, or conjectural distribution of primes. Primality of both entries is the entire membership condition.",
+      "nonvacuity": "There is no premise whose falsity could make the target hold vacuously. The unconditional infinitude claim still requires qualifying entries beyond every finite bound.",
+      "quantifiers": "The binder p : ℕ admits every natural number as a candidate for membership, and the declaration has no parameters or universal premise external to the set.",
+      "scope_and_credit": "The unrestricted domain implements Cohen's natural-prime formulation of Polignac's gap-two case. The bound proved by Polymath is background and supplies no hypothesis of this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any qualifying p, the number p is odd and at least three. Its successor is even and greater than two, which makes it composite and establishes the consecutiveness in Polignac's source statement.",
+      "clause": "zh-statement",
+      "conclusion": "Infinitely many values of p give infinitely many pairs of primes two apart, with a one-to-one correspondence between the values and their pairs.",
+      "definitions": "The Chinese phrase '都是素数' requires primality of both entries. The conjunction tests p and the natural number p + 2, and this offset specifies the exact gap.",
+      "dependencies": "The set comprehension uses Mathlib's natural-number primality predicate at both entries. The fixed upstream Prime tests on ℕ are equivalent by Nat.prime_iff.",
+      "hypotheses": "Each qualifying p must satisfy both conjuncts simultaneously. The assertion imposes no condition on a second independently quantified prime because the upper entry is determined by p.",
+      "nonvacuity": "The pairs (3, 5) and (5, 7) qualify at distinct lower entries. A shared entry across pairs has no effect on the requirement for infinitely many lower entries.",
+      "quantifiers": "The Chinese phrase '存在无穷多个自然数' requires infinitely many distinct natural numbers p. The suffix .Infinite applies to precisely the set indexed by that variable.",
+      "scope_and_credit": "The Chinese wording preserves the full gap-two conjecture attributed to Polignac and explicitly restated by Cohen. Its requirements are exactly the primality and infinitude represented in the Formal Conjectures statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition makes the low-end exclusions through the same predicate that applies everywhere. The value 3 satisfies both tests and remains in the domain.",
+      "clause": "zh-assumptions",
+      "conclusion": "Over the full natural-number domain the proposition requires infinitely many qualifying lower entries and imposes no quantitative growth rate on their count.",
+      "definitions": "The manuscript's natural-number domain is the Lean type ℕ used for p and for the sum p + 2.",
+      "dependencies": "Mathlib supplies the types and predicates used in the declaration, and the declaration introduces a proposition without a proof body for that proposition.",
+      "hypotheses": "The phrase '无其他假设' is reflected by the absence of parameters and implication premises in the closed definition. The prime tests are the two constraints for membership.",
+      "nonvacuity": "Without an implication premise, the target is an unconditional property of a specific set. Its inhabitedness follows from 3 and 5 being prime, while infinitude requires more than any finite number of examples.",
+      "quantifiers": "The phrase '取遍' gives the variable all of ℕ as its domain. Set.Infinite is the sole outer condition on the resulting set.",
+      "scope_and_credit": "The Chinese assumptions preserve the domain of the original gap-two question. The general even-gap assertion and the conditional results in the bounded-gap literature add no hypotheses here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23c0da90737e12ec30d180d6f026d9449399f6b998b822cd20d96beb5530c4a2",
+  "repository": "lean4human/L4H-20261212-180404-DDF6-TwinPrimeConjecture",
+  "reviewer_operation": "site-review-skHVAk_d_DVle3gt2V-ErlOevTXWB_bXrSxB_xI7Vls",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Alphonse de Polignac's paper read on 15 October 1849 supplies the earliest primary-source evidence verified for this attribution. Its first proposition in section IV on page 400 states that every even number is the difference of two consecutive primes in infinitely many ways. The reference there to the seventh proposition of section II concerns values in a diatomic sieve sequence below a bound and supplies no proof of infinitely many gap-two pairs. At the fixed gap two, each such pair has a unique lower entry p. Conversely, if p and p + 2 are prime, p is an odd prime at least three, because 0 and 1 are nonprime and 2 + 2 = 4. The sole intervening integer p + 1 is even and at least four, making the primes consecutive. Therefore the historical gap-two case, Cohen's exact restatement in section 2.1.2, both complete manuscript statements and the frozen set-infinitude proposition assert the same claim. Both manuscript versions retain the full natural-number domain and the absence of additional assumptions, and their titles and source descriptions identify this specialization. Cohen's section 2.1 records it as unproved in 2025, and arXiv dates v1 to 10 August 2025. Polymath's theorem 1.4(i) gives a limit inferior at most 246, which ensures infinitely many consecutive gaps at most 246 because the gaps are integers. Those infinitely many bounded gaps can all have sizes greater than two. MathWorld's cited Chen result permits a semiprime as the upper entry, and its Brun result concerns convergence of the reciprocal sum. Neither result establishes infinitely many gap-two pairs of primes. The fixed Formal Conjectures declaration states the question with a sorry placeholder. A proof or disproof of the frozen proposition answers the entire exact gap-two question.",
+  "source_digest": "8e8022f85ad4605d5f22bdb5ea603eb933f793e108a8b5ad70caf7e357019aa7",
+  "target_id": "proposition"
+}
